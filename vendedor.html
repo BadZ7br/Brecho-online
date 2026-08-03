@@ -21,12 +21,11 @@
         <div
             class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-margin-mobile md:px-margin-desktop py-6">
             <div>
-                <a href="index.html" class="flex items-center gap-3 mb-4 md:mb-0">
-                    <img src="img/screen.png" alt="Corre Brechó" class="h-12 w-auto object-contain">
-                    <div>
-                        <p class="font-headline-lg uppercase text-primary">Dashboard do Vendedor</p>
-                        <p class="font-label-mono text-on-surface-variant text-[12px]">Gerencie produtos, métricas e seu
-                            catálogo</p>
+                <a href="index.html" class="flex items-center gap-4 mb-4 md:mb-0 logo-link" aria-label="Corre Brechó">
+                    <img src="img/screen.png" alt="CORRE BRECHÓ" class="h-14 w-auto object-contain">
+                    <div class="flex flex-col justify-center min-w-0">
+                        <p class="font-headline-lg uppercase text-primary leading-tight">Dashboard do Vendedor</p>
+                        <p class="font-label-mono text-on-surface-variant text-[12px] leading-tight max-w-[220px]">Gerencie produtos, métricas e seu catálogo</p>
                     </div>
                 </a>
             </div>
@@ -123,12 +122,23 @@
                                     class="w-full bg-background border border-outline-variant px-4 py-3 rounded-md"></select>
                             </label>
                         </div>
-                        <label class="space-y-2">
-                            <span class="font-label-mono uppercase text-on-surface-variant">URL da imagem</span>
-                            <input id="productImage" type="text"
-                                class="w-full bg-background border border-outline-variant px-4 py-3 rounded-md"
-                                required>
-                        </label>
+                        <div class="space-y-2">
+                            <span class="font-label-mono uppercase text-on-surface-variant">Foto do produto</span>
+                            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                                <input id="productImage" type="text"
+                                    class="w-full bg-background border border-outline-variant px-4 py-3 rounded-md"
+                                    placeholder="Cole uma URL ou use o upload abaixo"
+                                    required>
+                                <label class="inline-flex cursor-pointer items-center justify-center rounded-md border border-outline-variant bg-surface px-4 py-3 text-[12px] uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors">
+                                    <span class="mr-2 material-symbols-outlined">upload</span>
+                                    <span>Enviar foto</span>
+                                    <input id="productImageFile" type="file" accept="image/*" class="hidden">
+                                </label>
+                            </div>
+                            <div id="productImagePreview" class="hidden mt-3 overflow-hidden rounded-md border border-outline-variant bg-background/70 p-3">
+                                <img id="productImagePreviewImg" class="max-h-48 w-full object-cover rounded-md" alt="Pré-visualização da foto do produto">
+                            </div>
+                        </div>
                         <label class="space-y-2">
                             <span class="font-label-mono uppercase text-on-surface-variant">Descrição</span>
                             <textarea id="productDescription" rows="4"
@@ -166,6 +176,7 @@
 
     <script src="assets/js/db.js"></script>
     <script src="assets/js/vendor.js"></script>
+    <script src="assets/js/theme.js"></script>
 </body>
 
 </html>

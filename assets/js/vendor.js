@@ -21,6 +21,9 @@
     const productSizeInput = document.getElementById('productSize');
     const productVariantInput = document.getElementById('productVariant');
     const productImageInput = document.getElementById('productImage');
+    const productImageFileInput = document.getElementById('productImageFile');
+    const productImagePreview = document.getElementById('productImagePreview');
+    const productImagePreviewImg = document.getElementById('productImagePreviewImg');
     const productDescriptionInput = document.getElementById('productDescription');
 
     let currentSeller = null;
@@ -41,6 +44,38 @@
         const div = document.createElement('div');
         div.textContent = str || '';
         return div.innerHTML;
+    }
+
+    function setImagePreview(imageUrl) {
+        if (!productImagePreview || !productImagePreviewImg) return;
+        if (!imageUrl) {
+            productImagePreview.classList.add('hidden');
+            productImagePreviewImg.removeAttribute('src');
+            return;
+        }
+
+        productImagePreviewImg.src = imageUrl;
+        productImagePreviewImg.alt = 'Pré-visualização da foto do produto';
+        productImagePreview.classList.remove('hidden');
+    }
+
+    function handleImageSelection(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            const dataUrl = reader.result;
+            if (productImageInput) {
+                productImageInput.value = dataUrl;
+            }
+            setImagePreview(dataUrl);
+            showFeedback('Foto carregada. Clique em salvar para registrar o produto.');
+        };
+        reader.onerror = () => {
+            showFeedback('Não foi possível carregar a imagem.', true);
+        };
+        reader.readAsDataURL(file);
     }
 
     function createProductCard(product) {
@@ -102,6 +137,8 @@
         productForm.reset();
         editingProductId = null;
         cancelEditBtn?.classList.add('hidden');
+        if (productImageFileInput) productImageFileInput.value = '';
+        setImagePreview('');
         showFeedback('Produto pronto para cadastro.');
     }
 
@@ -115,6 +152,11 @@
         productVariantInput.value = product.variant || '';
         productImageInput.value = product.image || '';
         productDescriptionInput.value = product.description || '';
+        if (product.image) {
+            setImagePreview(product.image);
+        } else {
+            setImagePreview('');
+        }
         cancelEditBtn?.classList.remove('hidden');
     }
 
@@ -254,6 +296,7 @@
             event.preventDefault();
             resetForm();
         });
+        productImageFileInput?.addEventListener('change', handleImageSelection);
 
         document.getElementById('signOutBtn')?.addEventListener('click', signOut);
         showFeedback('Pronto para gerenciar o catálogo.');
