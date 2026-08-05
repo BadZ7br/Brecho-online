@@ -121,6 +121,36 @@ function initAuth() {
     if (registerForm) {
         registerForm.addEventListener('submit', handleRegisterSubmit);
     }
+    setupPasswordToggles();
+}
+
+function setupPasswordToggles() {
+    const toggles = [
+        { inputId: 'login-password', btnId: 'login-password-toggle' },
+        { inputId: 'register-password', btnId: 'register-password-toggle' },
+        { inputId: 'register-confirm-password', btnId: 'register-confirm-password-toggle' }
+    ];
+
+    toggles.forEach(({ inputId, btnId }) => {
+        const input = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+        if (!input || !btn) return;
+
+        const icon = btn.querySelector('.material-symbols-outlined');
+
+        btn.addEventListener('click', () => {
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.setAttribute('aria-label', 'Esconder senha');
+                if (icon) icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                btn.setAttribute('aria-label', 'Mostrar senha');
+                if (icon) icon.textContent = 'visibility';
+            }
+            input.focus();
+        });
+    });
 }
 
 window.BrechoAuth = { showToast };

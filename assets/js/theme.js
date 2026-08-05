@@ -67,37 +67,9 @@
         });
     }
 
-    function initPasswordVisibility() {
-        document.querySelectorAll('input[type="password"]').forEach(input => {
-            if (input.dataset.passwordToggle === 'true') return;
-
-            const parent = input.parentElement;
-            if (!parent) return;
-
-            parent.classList.add('relative');
-            input.dataset.passwordToggle = 'true';
-            input.classList.add('pr-12');
-
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'password-toggle-btn';
-            button.setAttribute('aria-label', 'Mostrar senha');
-            button.innerHTML = '<span class="material-symbols-outlined">visibility</span>';
-            button.addEventListener('click', () => {
-                const isPassword = input.type === 'password';
-                input.type = isPassword ? 'text' : 'password';
-                button.setAttribute('aria-label', isPassword ? 'Ocultar senha' : 'Mostrar senha');
-                button.innerHTML = `<span class="material-symbols-outlined">${isPassword ? 'visibility_off' : 'visibility'}</span>`;
-            });
-
-            parent.appendChild(button);
-        });
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
         const theme = getStoredTheme();
         applyTheme(theme);
         createThemeToggle();
-        initPasswordVisibility();
     });
 })();

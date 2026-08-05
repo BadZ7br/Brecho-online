@@ -76,32 +76,35 @@ header {
     position: relative;
 }
 
-.theme-toggle-btn,
-.password-toggle-btn {
-    border: 2px solid var(--theme-border, #444933);
-    background: var(--theme-panel, #201f1f);
-    color: var(--theme-text, #e5e2e1);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    text-transform: none;
-    font-size: 1.15rem;
-    letter-spacing: normal;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
+.theme-toggle-btn {
+        border: 2px solid var(--theme-border, #444933);
+        background: var(--theme-panel, #201f1f);
+        color: var(--theme-text, #e5e2e1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        text-transform: none;
+        font-size: 1.15rem;
+        letter-spacing: normal;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
 
-.theme-toggle-btn--header {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 20;
-    margin-left: auto;
+    .theme-toggle-btn--header {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 20;
+        margin-left: auto;
+    }
+
+    .password-field {
+        position: relative;
 }
 
 .header-actions {
@@ -114,23 +117,8 @@ header {
     }
 }
 
-.theme-toggle-btn:hover,
-.password-toggle-btn:hover {
+.theme-toggle-btn:hover {
     transform: translateY(-1px);
-}
-
-.password-toggle-btn {
-    position: absolute;
-    right: 0.35rem;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 0.45rem;
-    min-width: 2.5rem;
-    border-radius: 999px;
-}
-
-.password-toggle-btn .material-symbols-outlined {
-    font-size: 1.1rem;
 }
 
 html[data-theme="light"] {
