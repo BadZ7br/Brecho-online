@@ -24,14 +24,15 @@
       <div class="relative aspect-[3/4] overflow-hidden">
         <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           alt="${safeAlt}"
-          src="${safeImage}">
+          src="${safeImage}"
+          onerror="this.onerror=null;this.src='img/screen.png'">
         <div class="absolute top-2 left-2 bg-black text-white font-label-mono px-2 text-[10px]">TAM ${safeSize}</div>
       </div>
       <div class="p-4">
         <h4 class="font-body-lg text-primary truncate uppercase">${safeName}</h4>
         <p class="font-label-mono text-on-surface-variant mt-2 leading-tight text-[13px]">${safeDesc}</p>
         <div class="flex justify-between items-center mt-4">
-          <span class="font-label-mono text-secondary-container">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+          <span class="font-label-mono text-secondary-container">R$ ${(Number(product.price) || 0).toFixed(2).replace('.', ',')}</span>
           <button type="button" data-add-to-cart="${safeId}"
             aria-label="Adicionar ${safeName} ao carrinho"
             class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">add_shopping_cart</button>
@@ -74,7 +75,7 @@
         }
 
         products.forEach(product => container.appendChild(createProductCard(product)));
-        attachAddToCartListeners();
+        bindAddToCartEvents();
     }
 
     function setFilter(opts) {
@@ -83,20 +84,29 @@
         renderCatalog();
     }
 
-    function attachAddToCartListeners() {
-        document.querySelectorAll('[data-add-to-cart]').forEach(btn => {
-            btn.addEventListener('click', event => {
-                event.preventDefault();
-                event.stopPropagation();
-                const productId = btn.dataset.addToCart;
-                const product = window.PRODUCTS_BY_ID?.[productId];
-                if (!product) return;
-                window.CorreCart.addToCart(productId, 1);
-                if (typeof showCartToast === 'function') showCartToast(product.name);
-                btn.classList.add('scale-125');
-                setTimeout(() => btn.classList.remove('scale-125'), 150);
-            });
+    function bindAddToCartEvents() {
+        const container = document.getElementById('productGrid');
+        if (!container || container.dataset.addToCartBound === 'true') return;
+
+        container.addEventListener('click', event => {
+            const button = event.target.closest('[data-add-to-cart]');
+            if (!button) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const productId = button.dataset.addToCart;
+            const product = global.PRODUCTS_BY_ID?.[productId];
+            if (!product) return;
+
+            global.CorreCart?.addToCart(productId, 1);
+            if (typeof global.showCartToast === 'function') global.showCartToast(product.name);
+
+            button.classList.add('scale-125');
+            setTimeout(() => button.classList.remove('scale-125'), 150);
         });
+
+        container.dataset.addToCartBound = 'true';
     }
 
     async function initCatalog() {

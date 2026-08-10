@@ -41,7 +41,7 @@
       <a class="nav-link font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out"
         href="archive.html">Arquivos</a>
     </nav>
-    <div class="flex items-center space-x-6">
+    <div class="flex items-center space-x-6 header-actions">
       <div class="relative flex items-center" id="searchWrapper">
         <input type="text" id="animatedSearchInput" placeholder="Buscar..."
           class="animated-search-input font-body-sm bg-surface-container text-primary placeholder-on-surface-variant">
@@ -270,7 +270,7 @@
       wrapper.innerHTML = `
         <div class="w-full md:w-32 h-48 md:h-32 bg-surface-container overflow-hidden flex-shrink-0">
             <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-              alt="${escapeHtml(item.alt)}" src="${escapeHtml(item.image)}">
+              alt="${escapeHtml(item.alt)}" src="${escapeHtml(item.image)}" onerror="this.onerror=null;this.src='img/screen.png'">
           </div>
           <div class="flex-grow flex flex-col justify-between">
             <div class="flex justify-between items-start">
@@ -333,7 +333,9 @@
       }
 
       const totalUnits = items.reduce((sum, i) => sum + i.qty, 0);
-      itemCountLabel.textContent = `[ ${String(totalUnits).padStart(2, '0')} ITEM${totalUnits === 1 ? '' : 'S'} SELECIONADO${totalUnits === 1 ? '' : 'S'} ]`;
+      const itemLabel = totalUnits === 1 ? 'ITEM' : 'ITENS';
+      const actionLabel = totalUnits === 1 ? 'SELECIONADO' : 'SELECIONADOS';
+      itemCountLabel.textContent = `[ ${String(totalUnits).padStart(2, '0')} ${itemLabel} ${actionLabel} ]`;
 
       return items;
     }

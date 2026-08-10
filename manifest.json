@@ -1,0 +1,84 @@
+{
+  "name": "CORRE BRECHÓ - Underground Thrift",
+  "short_name": "CORRE BRECHÓ",
+  "description": "Plataforma C2C/B2C de moda thrift e streetwear independente",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#131313",
+  "background_color": "#ffffff",
+  "categories": ["shopping", "lifestyle"],
+  "screenshots": [
+    {
+      "src": "img/screen.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    }
+  ],
+  "icons": [
+    {
+      "src": "img/screen.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "img/screen.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catálogo",
+      "short_name": "Catálogo",
+      "description": "Navegue pelo catálogo de produtos",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "img/screen.png",
+          "type": "image/png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Carrinho",
+      "short_name": "Carrinho",
+      "description": "Acesse seu carrinho de compras",
+      "url": "/carrinho.html",
+      "icons": [
+        {
+          "src": "img/screen.png",
+          "type": "image/png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Favoritos",
+      "short_name": "Favoritos",
+      "description": "Veja seus produtos salvos",
+      "url": "/favoritos.html",
+      "icons": [
+        {
+          "src": "img/screen.png",
+          "type": "image/png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

@@ -10,7 +10,8 @@
   const CART_KEY = "correbrecho_cart_v1";
 
   function formatBRL(value) {
-    return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const numericValue = Number(value) || 0;
+    return numericValue.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
 
   function getCart() {
@@ -98,7 +99,7 @@
   }
 
   function getTotalWeightKg() {
-    return getCartDetails().reduce((sum, i) => sum + i.weightKg * i.qty, 0);
+    return getCartDetails().reduce((sum, i) => sum + Number(i.weightKg || 0) * Number(i.qty || 0), 0);
   }
 
   function updateCartBadges() {

@@ -33,7 +33,8 @@ function showToast(message, type) {
 }
 
 function buildRegisterData() {
-    const activeStore = document.getElementById('register-store-fields')?.classList.contains('hidden') === false;
+    const storeFields = document.getElementById('register-store-fields');
+    const activeStore = storeFields ? !storeFields.classList.contains('hidden') : false;
     const formData = {
         email: document.getElementById('register-email')?.value || '',
         senha: document.getElementById('register-password')?.value || '',
@@ -54,12 +55,20 @@ function buildRegisterData() {
     return { formData, isStore: activeStore };
 }
 
+function setSubmitButtonState(submitButton, isLoading, originalText) {
+    if (!submitButton) return;
+    submitButton.disabled = isLoading;
+    submitButton.innerHTML = isLoading
+        ? '<span class="material-symbols-outlined animate-spin">refresh</span>'
+        : originalText;
+}
+
 async function handleLoginSubmit(event) {
     event.preventDefault();
-    const submitButton = event.target.querySelector('button[type="submit"]');
-    const originalText = submitButton.innerHTML;
-    submitButton.disabled = true;
-    submitButton.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span>';
+    const form = event.currentTarget;
+    const submitButton = form?.querySelector('button[type="submit"]');
+    const originalText = submitButton?.innerHTML || '';
+    setSubmitButtonState(submitButton, true, originalText);
 
     const email = document.getElementById('login-email')?.value || '';
     const password = document.getElementById('login-password')?.value || '';
@@ -68,7 +77,7 @@ async function handleLoginSubmit(event) {
         const result = BrechoDB.login(email, password);
         if (result.success) {
             showToast(`Login bem-sucedido como ${result.type === 'usuario' ? 'comprador' : 'vendedor'}.`);
-            event.target.reset();
+            form?.reset();
             setTimeout(() => {
                 window.location.href = result.type === 'brecho' ? 'vendedor.html' : 'index.html';
             }, 800);
@@ -78,17 +87,16 @@ async function handleLoginSubmit(event) {
     } catch (err) {
         showToast(err.message || 'Usuário ou senha inválidos.', 'error');
     } finally {
-        submitButton.innerHTML = originalText;
-        submitButton.disabled = false;
+        setSubmitButtonState(submitButton, false, originalText);
     }
 }
 
 async function handleRegisterSubmit(event) {
     event.preventDefault();
-    const submitButton = event.target.querySelector('button[type="submit"]');
-    const originalText = submitButton.innerHTML;
-    submitButton.disabled = true;
-    submitButton.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span>';
+    const form = event.currentTarget;
+    const submitButton = form?.querySelector('button[type="submit"]');
+    const originalText = submitButton?.innerHTML || '';
+    setSubmitButtonState(submitButton, true, originalText);
 
     const { formData, isStore } = buildRegisterData();
 
@@ -96,7 +104,7 @@ async function handleRegisterSubmit(event) {
         const result = isStore ? BrechoDB.registerStore(formData) : BrechoDB.registerUser(formData);
         if (result.success) {
             showToast(result.message);
-            event.target.reset();
+            form?.reset();
             const loginTab = document.getElementById('tab-login');
             if (loginTab) loginTab.click();
             if (typeof toggleRegisterType === 'function') toggleRegisterType('user');
@@ -106,8 +114,7 @@ async function handleRegisterSubmit(event) {
     } catch (err) {
         showToast(err.message || 'Erro ao realizar cadastro.', 'error');
     } finally {
-        submitButton.innerHTML = originalText;
-        submitButton.disabled = false;
+        setSubmitButtonState(submitButton, false, originalText);
     }
 }
 

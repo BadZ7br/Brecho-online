@@ -90,7 +90,7 @@
 
         wrapper.innerHTML = `
       <div class="flex flex-col xl:flex-row gap-6">
-        <img class="w-full xl:w-48 h-48 object-cover rounded-md" src="${safeImage}" alt="${safeAlt}">
+        <img class="w-full xl:w-48 h-48 object-cover rounded-md" src="${safeImage}" alt="${safeAlt}" onerror="this.onerror=null;this.src='img/screen.png'">
         <div class="flex-1 space-y-4">
           <div class="flex flex-col gap-2">
             <p class="font-headline-lg uppercase text-primary">${safeName}</p>
@@ -111,8 +111,10 @@
       </div>
     `;
 
-        wrapper.querySelector('[data-action="edit"]').addEventListener('click', () => startEditProduct(product.id));
-        wrapper.querySelector('[data-action="delete"]').addEventListener('click', () => deleteProduct(product.id));
+        const editButton = wrapper.querySelector('[data-action="edit"]');
+        const deleteButton = wrapper.querySelector('[data-action="delete"]');
+        editButton?.addEventListener('click', () => startEditProduct(product.id));
+        deleteButton?.addEventListener('click', () => deleteProduct(product.id));
 
         return wrapper;
     }
@@ -134,7 +136,7 @@
     }
 
     function resetForm() {
-        productForm.reset();
+        productForm?.reset();
         editingProductId = null;
         cancelEditBtn?.classList.add('hidden');
         if (productImageFileInput) productImageFileInput.value = '';
@@ -143,6 +145,7 @@
     }
 
     function populateForm(product) {
+        if (!product) return;
         productNameInput.value = product.name || '';
         productIdInput.value = product.id || '';
         productPriceInput.value = product.price || 0;
@@ -219,15 +222,15 @@
         }
 
         const payload = {
-            id: productIdInput.value.trim(),
-            nome: productNameInput.value.trim(),
-            preco: Number(productPriceInput.value) || 0,
-            estoque: Number(productStockInput.value) || 0,
-            pesoKg: Number(productWeightInput.value) || 0.4,
-            tamanho: productSizeInput.value.trim(),
-            variante: productVariantInput.value.trim(),
-            imagem: productImageInput.value.trim(),
-            descricao: productDescriptionInput.value.trim(),
+            id: productIdInput?.value.trim() || '',
+            nome: productNameInput?.value.trim() || '',
+            preco: Number(productPriceInput?.value) || 0,
+            estoque: Number(productStockInput?.value) || 0,
+            pesoKg: Number(productWeightInput?.value) || 0.4,
+            tamanho: productSizeInput?.value.trim() || '',
+            variante: productVariantInput?.value.trim() || '',
+            imagem: productImageInput?.value.trim() || '',
+            descricao: productDescriptionInput?.value.trim() || '',
             ID_categoria: Number(categorySelect?.value || 1)
         };
 

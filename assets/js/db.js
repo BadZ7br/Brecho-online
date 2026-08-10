@@ -3,7 +3,7 @@
 
     const BRECHO_DB_KEY = 'BrechoOnlineMockDB';
     const SESSION_KEY = 'BrechoOnlineSession';
-    const DB_VERSION = 3;
+    const DB_VERSION = 4;
 
     const defaultDatabase = {
         _version: DB_VERSION,
@@ -103,10 +103,50 @@
             }
         ],
         Carrinho: [],
-        Pedido: [],
-        Pagamento: [],
-        AvaliacaoVendedor: [],
-        AvaliacaoProduto: [],
+        Desejos: [],
+        AvaliacaoProduto: [
+            {
+                ID_avaliacao: 1,
+                ID_produto: 1,
+                ID_usuario: 1,
+                nota: 5,
+                comentario: 'Produto excelente, chegou rápido!',
+                data: '2025-01-15T10:30:00.000Z'
+            }
+        ],
+        AvaliacaoVendedor: [
+            {
+                ID_avaliacao: 1,
+                ID_vendedor: 1,
+                ID_usuario: 1,
+                nota: 5,
+                comentario: 'Vendedor muito atencioso!',
+                data: '2025-01-15T10:35:00.000Z'
+            }
+        ],
+        Pedido: [
+            {
+                ID_pedido: 1,
+                ID_usuario: 1,
+                ID_vendedor: 1,
+                data_pedido: '2025-01-15T08:00:00.000Z',
+                status: 'Pagamento Confirmado',
+                valor_total: 115.0,
+                produtos: [{ ID_produto: 4, nome: 'Bolt Pendant Chain', quantidade: 1, preco: 115.0 }],
+                endereco_entrega: 'Rua Teste, 123',
+                rastreamento: 'BR123456789BR'
+            }
+        ],
+        Pagamento: [
+            {
+                ID_pagamento: 1,
+                ID_pedido: 1,
+                metodo: 'pix',
+                status: 'Confirmado',
+                valor: 115.0,
+                data: '2025-01-15T08:15:00.000Z'
+            }
+        ],
         Denuncia: [],
         Comissao: []
     };
@@ -425,6 +465,204 @@
         refreshProductCatalog();
     }
 
+    // === WISHLIST ===
+    function addToWishlist(userId, productId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Desejos)) database.Desejos = [];
+        
+        if (!database.Desejos.find(item => item.ID_usuario === userId && item.ID_produto === productId)) {
+            database.Desejos.push({
+                ID_usuario: userId,
+                ID_produto: productId,
+                data: new Date().toISOString()
+            });
+            saveDatabase(database);
+        }
+        return true;
+    }
+
+    function removeFromWishlist(userId, productId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Desejos)) database.Desejos = [];
+        database.Desejos = database.Desejos.filter(item => !(item.ID_usuario === userId && item.ID_produto === productId));
+        saveDatabase(database);
+        return true;
+    }
+
+    function getUserWishlist(userId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Desejos)) return [];
+        const wishlistIds = database.Desejos.filter(item => item.ID_usuario === userId).map(item => item.ID_produto);
+        return getProducts().filter(product => wishlistIds.includes(product.ID_produto));
+    }
+
+    function isInWishlist(userId, productId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Desejos)) return false;
+        return database.Desejos.some(item => item.ID_usuario === userId && item.ID_produto === productId);
+    }
+
+    // === AVALIAÇÕES DE PRODUTO ===
+    function addProductReview(userId, productId, nota, comentario) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.AvaliacaoProduto)) database.AvaliacaoProduto = [];
+        
+        const review = {
+            ID_avaliacao: getNextId(database.AvaliacaoProduto, 'ID_avaliacao'),
+            ID_produto: productId,
+            ID_usuario: userId,
+            nota: Math.min(5, Math.max(1, nota)),
+            comentario: String(comentario || '').trim(),
+            data: new Date().toISOString()
+        };
+        
+        database.AvaliacaoProduto.push(review);
+        saveDatabase(database);
+        return review;
+    }
+
+    function getProductReviews(productId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.AvaliacaoProduto)) return [];
+        return database.AvaliacaoProduto.filter(review => review.ID_produto === productId);
+    }
+
+    function getProductRating(productId) {
+        const reviews = getProductReviews(productId);
+        if (reviews.length === 0) return { average: 0, count: 0, reviews: [] };
+        const average = (reviews.reduce((sum, r) => sum + r.nota, 0) / reviews.length).toFixed(1);
+        return { average: parseFloat(average), count: reviews.length, reviews };
+    }
+
+    // === AVALIAÇÕES DE VENDEDOR ===
+    function addSellerReview(userId, sellerId, nota, comentario) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.AvaliacaoVendedor)) database.AvaliacaoVendedor = [];
+        
+        const review = {
+            ID_avaliacao: getNextId(database.AvaliacaoVendedor, 'ID_avaliacao'),
+            ID_vendedor: sellerId,
+            ID_usuario: userId,
+            nota: Math.min(5, Math.max(1, nota)),
+            comentario: String(comentario || '').trim(),
+            data: new Date().toISOString()
+        };
+        
+        database.AvaliacaoVendedor.push(review);
+        saveDatabase(database);
+        return review;
+    }
+
+    function getSellerReviews(sellerId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.AvaliacaoVendedor)) return [];
+        return database.AvaliacaoVendedor.filter(review => review.ID_vendedor === sellerId);
+    }
+
+    function getSellerRating(sellerId) {
+        const reviews = getSellerReviews(sellerId);
+        if (reviews.length === 0) return { average: 0, count: 0, reviews: [] };
+        const average = (reviews.reduce((sum, r) => sum + r.nota, 0) / reviews.length).toFixed(1);
+        return { average: parseFloat(average), count: reviews.length, reviews };
+    }
+
+    // === PEDIDOS ===
+    function createOrder(userId, sellerId, produtos, endereco, valorTotal) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pedido)) database.Pedido = [];
+        
+        const order = {
+            ID_pedido: getNextId(database.Pedido, 'ID_pedido'),
+            ID_usuario: userId,
+            ID_vendedor: sellerId,
+            data_pedido: new Date().toISOString(),
+            status: 'Aguardando Pagamento',
+            valor_total: valorTotal,
+            produtos: produtos,
+            endereco_entrega: endereco,
+            rastreamento: null
+        };
+        
+        database.Pedido.push(order);
+        saveDatabase(database);
+        return order;
+    }
+
+    function getUserOrders(userId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pedido)) return [];
+        return database.Pedido.filter(order => order.ID_usuario === userId);
+    }
+
+    function getSellerOrders(sellerId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pedido)) return [];
+        return database.Pedido.filter(order => order.ID_vendedor === sellerId);
+    }
+
+    function getOrderById(orderId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pedido)) return null;
+        return database.Pedido.find(order => order.ID_pedido === orderId);
+    }
+
+    function updateOrderStatus(orderId, newStatus, rastreamento = null) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pedido)) return null;
+        
+        const order = database.Pedido.find(o => o.ID_pedido === orderId);
+        if (!order) return null;
+        
+        order.status = newStatus;
+        if (rastreamento) order.rastreamento = rastreamento;
+        
+        saveDatabase(database);
+        return order;
+    }
+
+    // === PAGAMENTOS ===
+    function addPayment(orderId, metodo, valor) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pagamento)) database.Pagamento = [];
+        
+        const payment = {
+            ID_pagamento: getNextId(database.Pagamento, 'ID_pagamento'),
+            ID_pedido: orderId,
+            metodo: metodo,
+            status: 'Pendente',
+            valor: valor,
+            data: new Date().toISOString()
+        };
+        
+        database.Pagamento.push(payment);
+        saveDatabase(database);
+        return payment;
+    }
+
+    function getOrderPayment(orderId) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pagamento)) return null;
+        return database.Pagamento.find(payment => payment.ID_pedido === orderId);
+    }
+
+    function updatePaymentStatus(paymentId, newStatus) {
+        const database = loadDatabase();
+        if (!Array.isArray(database.Pagamento)) return null;
+        
+        const payment = database.Pagamento.find(p => p.ID_pagamento === paymentId);
+        if (!payment) return null;
+        
+        payment.status = newStatus;
+        saveDatabase(database);
+        
+        // Se pagamento confirmado, atualizar pedido
+        if (newStatus === 'Confirmado') {
+            updateOrderStatus(payment.ID_pedido, 'Pagamento Confirmado');
+        }
+        
+        return payment;
+    }
+
     global.BrechoDB = {
         loadDatabase,
         saveDatabase,
@@ -449,7 +687,30 @@
         getCategories,
         getDashboardStats,
         refreshProductCatalog,
-        initDatabase
+        initDatabase,
+        // Wishlist
+        addToWishlist,
+        removeFromWishlist,
+        getUserWishlist,
+        isInWishlist,
+        // Product Reviews
+        addProductReview,
+        getProductReviews,
+        getProductRating,
+        // Seller Reviews
+        addSellerReview,
+        getSellerReviews,
+        getSellerRating,
+        // Orders
+        createOrder,
+        getUserOrders,
+        getSellerOrders,
+        getOrderById,
+        updateOrderStatus,
+        // Payments
+        addPayment,
+        getOrderPayment,
+        updatePaymentStatus
     };
 
     initDatabase();
