@@ -64,24 +64,42 @@
     <main>
         <!-- Hero Section -->
         <section class="relative h-[90vh] w-full flex items-center justify-center overflow-hidden">
-            <div class="absolute inset-0 z-0">
-                <img src="img/fundo2.png"
-                    alt="Uma foto cinematográfica e de alto contraste de um beco urbano à noite, com luzes neon verdes e laranjas refletindo no pavimento molhado e paredes cobertas de grafite, transmitindo a estética underground streetwear.">
-                <div class="absolute inset-0 bg-black/60 mix-blend-multiply"></div>
-                <div class="spray-overlay"></div>
-            </div>
+    <div class="absolute inset-0 z-0">
+        <picture>
+            <!-- Mobile (Corte Vertical 800x1200) -->
+            <source media="(max-width: 639px)" srcset="img/Fundo(800.1200).jpg" type="image/webp">
+            <!-- Tablet (1200x800) -->
+            <source media="(max-width: 1023px)" srcset="img/Fundo(1200.800).jpg" type="image/webp">
+            <!-- Desktop (1920x1080) -->
+            <source srcset="img/Fundo(1920.1080).jpg" type="image/webp">
+            
+            <img 
+                src="img/fundo2-desktop.webp" 
+                alt="Beco urbano underground à noite com pichações e iluminação neon laranja" 
+                width="1920" 
+                height="1080"
+                fetchpriority="high"
+                decoding="sync"
+                class="w-full h-full object-cover object-center">
+        </picture>
 
-            <div class="relative z-10 text-center px-margin-mobile">
-                <h1 class="font-display-xl text-primary md:text-[120px] leading-none mb-8 animate-pulse">
-                    VISTA O QUE<br>NINGUÉM TEM
-                </h1>
-                <div class="flex justify-center">
-                    <a href="#categorias"
-                        class="bg-[#c3f400] text-black font-headline-lg px-12 py-6 uppercase hover:bg-secondary-container transition-all duration-300 transform hover:-translate-y-1 brutal-shadow active:scale-95 inline-block">compre
-                        agora</a>
-                </div>
-            </div>
-        </section>
+        <!-- Overlays de estilo brutalista -->
+        <div class="absolute inset-0 bg-black/60 mix-blend-multiply"></div>
+        <div class="spray-overlay"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-margin-mobile">
+        <h1 class="font-display-xl text-primary md:text-[120px] leading-none mb-8 animate-pulse">
+            VISTA O QUE<br>NINGUÉM TEM
+        </h1>
+        <div class="flex justify-center">
+            <a href="#categorias"
+                class="bg-[#c3f400] text-black font-headline-lg px-12 py-6 uppercase hover:bg-secondary-container transition-all duration-300 transform hover:-translate-y-1 brutal-shadow active:scale-95 inline-block">
+                compre agora
+            </a>
+        </div>
+    </div>
+</section>
 
         <!-- Categories Section: "CATEGORIAS DO CORRE" -->
         <section id="categorias" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface">
