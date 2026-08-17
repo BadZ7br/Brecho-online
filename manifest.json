@@ -48,7 +48,7 @@
       "name": "Carrinho",
       "short_name": "Carrinho",
       "description": "Acesse seu carrinho de compras",
-      "url": "/carrinho.html",
+      "url": "app/carrinho/carrinho.html",
       "icons": [
         {
           "src": "img/screen.png",
