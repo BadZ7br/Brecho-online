@@ -68,7 +68,9 @@ body {
 }
 
 .theme-toggle-wrapper {
-    position: static;
+    position: fixed;
+    top: 14px;
+    right: 14px;
     z-index: 1000;
 }
 
