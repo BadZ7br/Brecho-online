@@ -68,7 +68,9 @@ body {
 }
 
 .theme-toggle-wrapper {
-    position: static;
+    position: fixed;
+    top: 16px;
+    right: 16px;
     z-index: 1000;
 }
 
@@ -77,6 +79,7 @@ header {
 }
 
 .theme-toggle-btn {
+        position: relative;
         border: 2px solid var(--theme-border, #444933);
         background: var(--theme-panel, #201f1f);
         color: var(--theme-text, #e5e2e1);
