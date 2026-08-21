@@ -103,7 +103,7 @@
                     <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4 opacity-50">shopping_bag</span>
                     <h3 class="font-headline-lg text-title-md uppercase mb-2">Nenhum Pedido</h3>
                     <p class="font-body-sm text-on-surface-variant mb-6">Você ainda não fez nenhuma compra.</p>
-                    <a href="index.html" class="bg-primary text-background font-label-mono px-6 py-3 inline-block uppercase hover:bg-secondary-container transition-colors">Começar Compras</a>
+                    <a href="../../index.html" class="bg-primary text-background font-label-mono px-6 py-3 inline-block uppercase hover:bg-secondary-container transition-colors">Começar Compras</a>
                 </div>
             `;
             return;

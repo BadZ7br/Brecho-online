@@ -9,9 +9,9 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
 
-    <script src="assets/js/tailwind-config.js"></script>
+    <script src="../../assets/js/tailwind-config.js"></script>
 </head>
 
 <body class="bg-background text-on-background">
@@ -20,21 +20,21 @@
 
     <!-- TopNavBar -->
     <header class="bg-surface border-b-2 border-outline-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 z-50 sticky top-0">
-        <a href="index.html" class="font-headline-lg text-primary uppercase tracking-tighter">
-            <img src="img/screen.png" alt="CORRE BRECHÓ" class="h-12 w-auto object-contain">
+        <a href="../../index.html" class="font-headline-lg text-primary uppercase tracking-tighter">
+            <img src="../../img/screen.png" alt="CORRE BRECHÓ" class="h-12 w-auto object-contain">
         </a>
 
         <nav class="hidden md:flex space-x-8 items-center">
-            <a class="nav-link font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="index.html">Voltar</a>
-            <a class="nav-link font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="pedidos.html">Meus Pedidos</a>
+            <a class="nav-link font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="../../index.html">Voltar</a>
+            <a class="nav-link font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="app/carrinho/pedidos.html">Meus Pedidos</a>
         </nav>
 
         <div class="flex items-center space-x-6 header-actions">
-            <a class="material-symbols-outlined text-primary hover:text-secondary-container transition-colors active:scale-95 duration-100 relative" href="carrinho.html">
+            <a class="material-symbols-outlined text-primary hover:text-secondary-container transition-colors active:scale-95 duration-100 relative" href="app/navegação/carrinho.html>
                 shopping_cart
                 <span id="cartBadge" class="hidden absolute -top-2 -right-2 bg-secondary-container text-on-primary font-label-mono px-1.5 py-0.5 text-[10px] rounded-full">0</span>
             </a>
-            <a class="material-symbols-outlined text-primary hover:text-secondary-container transition-colors active:scale-95 duration-100" href="login.html">account_circle</a>
+            <a class="material-symbols-outlined text-primary hover:text-secondary-container transition-colors active:scale-95 duration-100" href="app/navegação/login.html">account_circle</a>
         </div>
     </header>
 
@@ -67,7 +67,7 @@
     <footer class="bg-surface-container-lowest text-on-surface border-t-4 border-primary grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap w-full mt-20">
         <div class="col-span-1 md:col-span-2">
             <div class="mb-6">
-                <a href="index.html"><img src="img/screen.png" alt="CORRE BRECHÓ" class="h-16 w-auto object-contain mb-4"></a>
+                <a href="../../index.html"><img src="../../img/screen.png" alt="CORRE BRECHÓ" class="h-16 w-auto object-contain mb-4"></a>
             </div>
             <p class="font-body-sm text-on-surface-variant max-w-sm mb-8">
                 © 2026 CORRE BRECHÓ - UNDERGROUND THRIFT.<br>
@@ -78,27 +78,27 @@
         <div>
             <h5 class="font-label-mono text-primary uppercase mb-6 underline">NAVEGAÇÃO</h5>
             <ul class="space-y-3">
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="index.html">Catálogo</a></li>
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="carrinho.html">Carrinho</a></li>
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="favoritos.html">Favoritos</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="../../index.html">Catálogo</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="app/navegação/carrinho.html>Carrinho</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="app/carrinho/favoritos.html">Favoritos</a></li>
             </ul>
         </div>
 
         <div>
             <h5 class="font-label-mono text-primary uppercase mb-6 underline">SUPORTE</h5>
             <ul class="space-y-3">
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="sobre.html">Sobre Nós</a></li>
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="privacidade.html">Privacidade</a></li>
-                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="faq.html">FAQ</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="app/institucional/sobre.html">Sobre Nós</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="app/institucional/privacidade.html">Privacidade</a></li>
+                <li><a class="font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="app/institucional/faq.html">FAQ</a></li>
             </ul>
         </div>
     </footer>
 
     <!-- Scripts -->
-    <script src="assets/js/db.js"></script>
-    <script src="assets/js/cart.js"></script>
-    <script src="assets/js/orders.js"></script>
-    <script src="assets/js/theme.js"></script>
+    <script src="../../assets/js/db.js"></script>
+    <script src="../../assets/js/cart.js"></script>
+    <script src="../../assets/js/orders.js"></script>
+    <script src="../../assets/js/theme.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -175,7 +175,7 @@
                             <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4 opacity-50">inventory_2</span>
                             <h3 class="font-headline-lg text-title-md uppercase mb-2">Nenhum Produto Encontrado</h3>
                             <p class="font-body-sm text-on-surface-variant mb-6">Você ainda não comprou nada por aqui, bora dar o primeiro corre.</p>
-                            <a href="index.html" class="inline-block bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase px-6 py-3 hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+                            <a href="../../index.html" class="inline-block bg-primary-container text-on-primary-container font-label-mono text-label-mono uppercase px-6 py-3 hover:bg-secondary-container hover:text-on-secondary-container transition-all">
                                 Ver Catálogo
                             </a>
                         </div>
@@ -198,7 +198,7 @@
                         </p>
                         <div class="mt-auto flex items-center justify-between">
                             <span class="font-headline-lg text-[18px] text-primary">${formatarPreco(p.preco)}</span>
-                            <a href="pedidos.html" class="font-label-mono text-[10px] uppercase text-primary-container hover:underline">
+                            <a href="app/carrinho/pedidos.html" class="font-label-mono text-[10px] uppercase text-primary-container hover:underline">
                                 Ver Pedido
                             </a>
                         </div>

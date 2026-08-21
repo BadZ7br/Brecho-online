@@ -86,7 +86,7 @@
                     <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4 opacity-50">favorite_outline</span>
                     <h3 class="font-headline-lg text-title-md uppercase mb-2">Sua Lista está vazia</h3>
                     <p class="font-body-sm text-on-surface-variant mb-6">Adicione produtos aos favoritos para acompanhá-los.</p>
-                    <a href="index.html" class="bg-primary text-background font-label-mono px-6 py-3 inline-block uppercase hover:bg-secondary-container transition-colors">Voltar ao Catálogo</a>
+                    <a href="../../index.html" class="bg-primary text-background font-label-mono px-6 py-3 inline-block uppercase hover:bg-secondary-container transition-colors">Voltar ao Catálogo</a>
                 </div>
             `;
             return;
